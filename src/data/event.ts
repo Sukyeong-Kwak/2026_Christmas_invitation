@@ -50,7 +50,7 @@ export const event = {
 
 // 주차 가능 장소
 export const parking: ParkingSpot[] = [
-  { name: 'C동 앞', note: '운동장' },
+  { name: '운동장', note: 'C동 앞' },
   { name: 'D동 앞', note: '새물결 초등학교' },
   { name: '교육관' },
   { name: '기도원' },
