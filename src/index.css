@@ -388,6 +388,15 @@ body {
   color: var(--ink-soft);
   word-break: keep-all;
 }
+.theme__greeting p {
+  margin: 0;
+}
+.theme__greeting p + p {
+  margin-top: 0.9em;
+}
+.theme__line {
+  display: block;
+}
 
 /* ---------- Section head ---------- */
 .section-head {

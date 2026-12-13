@@ -81,7 +81,7 @@ src/data/event.ts
   - 주제: `title`(선물이 되는 공동체), `subtitle`
   - 포스터 설명: `posterAlt`
   - 히어로 정보란: `dateLong`(2026년 12월 24일 (목)), `timeLong`
-  - 인사말: `greeting`
+  - 인사말: `greeting` (문단 배열 안에 줄 배열 — 한 줄씩 그대로 표시됩니다)
   - 장소: `venueName`, `venueAddress`, `venueNote` (히어로·오시는 길에서 함께 사용)
   - 안내 문구: `scheduleNote`, `parkingNotice`(주차 불가 구역), `parkingSub`
 - `schedule` : 당일 순서 블록 배열 (`start` / `end` / `title` / `place` / `steps`(세부 순서: `time`·`title`·`place`) / `desc`)
