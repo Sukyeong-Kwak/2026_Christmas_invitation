@@ -1,59 +1,57 @@
-// FRAN's DAY · 뮤지컬 「청년시선」 초대장
+// 포도나무교회 성탄 축제 · Vine Christmas Festival 초대장
 // 행사 정보는 이 파일만 수정하면 전체 페이지에 반영됩니다.
-
-export interface FranItem {
-  letter: string
-  en: string
-  ko: string
-}
 
 export interface ScheduleItem {
   id: string
+  // 시작 시각 (또는 '식사 후' 같은 짧은 표현)
   time: string
+  // 끝나는 시각 — 시각 아래 작게 표시
+  until?: string
   title: string
+  // 진행 장소
+  place: string
   desc?: string
-  dur?: string
   badge?: string
-  // 타임테이블 마지막 마침 표시 (본문 순서와 다르게 옅게 표시)
-  end?: boolean
+}
+
+export interface ParkingSpot {
+  name: string
 }
 
 export const event = {
-  host: '포도나무교회 청년부',
-  eventName: "FRAN's DAY",
-  eventNameKo: '프렌즈 데이',
-  // 행사 이름 풀이 (F·R·A·N)
-  franNote: '평소 교회에 함께 오고 싶었던 지인들을 초대하는 날입니다.',
-  title: '청년시선',
+  host: '포도나무교회',
+  // 포스터 상단 머리글
+  eventName: '포도나무교회 성탄 축제',
+  eventNameEn: 'Vine Christmas Festival',
+  eventNameKo: '바인 크리스마스 페스티벌',
+  title: '선물이 되는 공동체',
+  subtitle: '신앙·문화·교육을 아우르는 공동체의 축제',
   // 포스터 대체 텍스트 (이미지가 안 보이거나 화면 낭독기를 쓸 때 읽히는 문구)
   posterAlt:
-    '뮤지컬 「청년시선」 포스터 — 횡단보도를 건너는 청년들 위로 “수고하고 무거운 짐 진 자들아, 다 내게로 오라” 문구가 적혀 있습니다. 2026.08.17(월) 저녁 7시, 포도나무교회 본당.',
+    '포도나무교회 성탄 축제 「선물이 되는 공동체」 포스터 — 눈 덮인 언덕 위로 선물상자와 트리를 든 가족들이 줄지어 걸어갑니다. 17:00–18:30 야외축제·체험존, 19:00–21:00 본당 실내공연. 2026.12.24 포도나무교회, Vine Christmas Festival.',
   // 포스터 아래 정보란
-  dateLong: '2026년 8월 17일 (월)',
-  timeLong: '저녁 7시',
+  dateLong: '2026년 12월 24일 (목)',
+  timeLong: '오후 5시 – 밤 9시 · 성탄 전야',
   // 인사말
   greeting:
-    '취업, 관계, 통장 잔고… 저마다의 무게를 안고 살아가는 우리의 이야기를 무대에 담았습니다. 웃다가 울다가, 한 청년의 하루를 함께 따라가다 보면 어느새 나의 이야기가 됩니다. 공연 전에는 따뜻한 저녁 식사도 준비되어 있으니, 편한 마음으로 오셔서 함께해 주세요.',
+    '가장 큰 선물로 이 땅에 오신 예수님처럼, 우리도 서로에게 선물이 되는 공동체가 되고 싶습니다. 따뜻한 저녁 식사와 야외 체험 부스, 본당에서 펼쳐지는 성탄 공연까지 — 온 가족이 함께 즐길 수 있도록 정성껏 준비했어요. 소중한 분들과 함께 오셔서 성탄의 기쁨을 나눠 주세요.',
   // 장소
   venueName: '포도나무교회',
-  venueHall: '본당',
   venueAddress: '경기 용인시 기흥구 신정로 123-1',
-  venueNote: '공연은 교회 본당에서 진행됩니다.',
-  // 뷔페 안내
-  mealNotice: '뷔페 식사는 사전 신청하신 분들을 위해 준비됩니다. 초대해 주신 분께 미리 신청해 주세요.',
-  // 식사비 안내 (청년 무료 · 장년 유료, 비용은 초대하는 분 부담)
-  mealCostNotice:
-    '청년은 식사비 없이 함께하실 수 있고, 장년분들은 식사비가 있습니다. 정성껏 차린 뷔페라 오시면 든든하게 드실 수 있어요. 비용은 초대해 주신 분께서 함께 준비해 주시면 감사하겠습니다.',
-  // 타임테이블 아래 작은 안내 (마침 시각은 순서 목록에 함께 표시됩니다)
+  venueNote: '식사는 C동 식당, 공연은 본당에서 진행됩니다.',
+  // 타임테이블 아래 작은 안내
   scheduleNote: '순서별 시간은 조금 달라질 수 있습니다.',
+  // 주차 안내
+  parkingNotice: 'C동 식당 주변은 주차할 수 없습니다.',
+  parkingSub: '아래 장소에 주차해 주세요.',
 } as const
 
-// 행사 이름 FRAN 풀이 — 인사말 위 카드에 표시됩니다.
-export const fran: FranItem[] = [
-  { letter: 'F', en: 'Friend', ko: '친구' },
-  { letter: 'R', en: 'Relative', ko: '친척' },
-  { letter: 'A', en: 'Associate', ko: '동료' },
-  { letter: 'N', en: 'Neighbor', ko: '이웃' },
+// 주차 가능 장소
+export const parking: ParkingSpot[] = [
+  { name: 'D동' },
+  { name: '운동장' },
+  { name: '교육관' },
+  { name: '기도원' },
 ]
 
 // 네이버 지도 장소 링크 (모바일=앱, PC=웹으로 정확히 열림)
@@ -68,43 +66,33 @@ export const naverPlaceId = '11852583'
 // 페이지에 표시할 네이버 지도 (API 키 불필요 · 모바일 장소 지도 페이지)
 export const naverEmbedUrl = `https://m.place.naver.com/place/${naverPlaceId}/location`
 
-// 포도나무교회 본당 좌표 (네이버 장소 정보 기준 — 지도 마커·티맵 길찾기용)
+// 포도나무교회 좌표 (네이버 장소 정보 기준 — 지도 마커·티맵 길찾기용)
 export const venueCoord = { lat: 37.2825666, lng: 127.1009749 }
 
 // 당일 순서
 export const schedule: ScheduleItem[] = [
   {
-    id: 'buffet',
-    time: '오후 5:30',
-    title: '뷔페 식사',
-    desc: '본행사 전, 함께 저녁을 나눕니다.',
-    badge: '신청자',
+    id: 'meal',
+    time: '17:00',
+    title: '저녁 식사',
+    place: 'C동 식당',
+    desc: '따뜻한 저녁 식사로 축제를 시작합니다.',
   },
   {
-    id: 'praise',
-    time: '저녁 7:00',
-    title: '찬양 · 경배',
-    desc: '다 함께 찬양하며 문을 엽니다.',
-    dur: '약 20분',
+    id: 'outdoor',
+    time: '식사 후',
+    until: '~ 18:30',
+    title: '야외축제 · 체험존',
+    place: '야외 부스',
+    desc: '식사를 마치면 야외에서 여러 체험 부스를 운영합니다.',
+    badge: '온 가족',
   },
   {
-    id: 'musical',
-    time: '저녁 7:20',
-    title: '뮤지컬 「청년시선」',
-    desc: '청년부가 직접 준비한 창작 뮤지컬입니다.',
-    dur: '약 30분',
-  },
-  {
-    id: 'message',
-    time: '저녁 7:50',
-    title: '말씀',
-    desc: '오늘의 이야기를 마음에 담는 시간입니다.',
-    dur: '약 30분',
-  },
-  {
-    id: 'end',
-    time: '저녁 8:30',
-    title: '본행사 마침',
-    end: true,
+    id: 'concert',
+    time: '19:00',
+    until: '~ 21:00',
+    title: '실내공연',
+    place: '본당',
+    desc: '성탄의 기쁨을 함께 나누는 공연이 이어집니다.',
   },
 ]

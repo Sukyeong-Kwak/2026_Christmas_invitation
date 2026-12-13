@@ -4,17 +4,18 @@
     <meta charset="UTF-8" />
     <link
       rel="stylesheet"
-      as="style"
-      crossorigin
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Jua&display=swap"
     />
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body { width: 1200px; height: 630px; overflow: hidden; }
       body {
         font-family: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
-        letter-spacing: -0.01em;
-        background: #fdf7ef;
+        background: #f4f6fb;
       }
 
       .og {
@@ -24,10 +25,16 @@
         height: 630px;
         overflow: hidden;
         isolation: isolate;
-        background: linear-gradient(150deg, #fffaf2 0%, #fdf1e5 45%, #f7e3d3 100%);
+        background:
+          radial-gradient(circle at 14% 20%, #fff 0 3px, transparent 4px),
+          radial-gradient(circle at 78% 12%, #fff 0 4px, transparent 5px),
+          radial-gradient(circle at 92% 64%, #fff 0 3px, transparent 4px),
+          radial-gradient(circle at 34% 86%, #fff 0 3px, transparent 4px),
+          radial-gradient(circle at 60% 40%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+          linear-gradient(170deg, #c9d5ec 0%, #dfe6f4 50%, #f1f4fa 100%);
       }
 
-      /* 왼쪽: 포스터 원본 (풀블리드) */
+      /* 왼쪽: 포스터 원본 */
       .og__poster {
         flex: none;
         width: 445px;
@@ -38,86 +45,69 @@
 
       /* 오른쪽: 행사 정보 */
       .og__info {
-        position: relative;
         flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 0 56px;
-      }
-
-      .bloom {
-        position: absolute;
-        z-index: -1;
-        border-radius: 50%;
-        filter: blur(90px);
-      }
-      .bloom--1 {
-        top: -170px; left: -60px;
-        width: 440px; height: 440px;
-        background: rgba(255, 165, 133, 0.4);
-      }
-      .bloom--2 {
-        bottom: -190px; right: -40px;
-        width: 460px; height: 460px;
-        background: rgba(255, 143, 160, 0.34);
+        padding: 0 50px;
+        color: #2b4580;
       }
 
       .host {
-        font-size: 29px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: #756b61;
+        font-family: 'Jua', sans-serif;
+        font-size: 38px;
       }
-      .host b { font-weight: 800; color: #a94054; }
-      .host-sub {
-        margin-top: 10px;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        color: #a6998c;
-      }
-
-      .kicker {
-        margin-top: 30px;
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.28em;
-        color: #a94054;
-      }
-
       .title {
-        margin-top: 10px;
-        font-size: 122px;
-        font-weight: 900;
-        line-height: 1.1;
-        letter-spacing: -0.035em;
-        color: #2a231e;
+        margin-top: 8px;
+        font-family: 'Jua', sans-serif;
+        font-size: 72px;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: #1f3566;
+      }
+      .sub {
+        margin-top: 14px;
+        font-size: 26px;
+        font-weight: 600;
+        color: #55617c;
       }
 
       .rule {
-        width: 64px;
-        height: 4px;
-        margin: 30px 0 28px;
+        position: relative;
+        width: 90px;
+        height: 3px;
+        margin: 32px 0 30px;
         border-radius: 999px;
-        background: linear-gradient(120deg, #ffc39b 0%, #ff8fa0 55%, #e79bc4 100%);
+        background: #c8323c;
+      }
+      .rule::after {
+        content: '';
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 12px; height: 12px;
+        border-radius: 3px;
+        background: #d9a43a;
+        transform: translate(-50%, -50%) rotate(45deg);
+        box-shadow: 0 0 0 5px #e4eaf5;
       }
 
-      .when-line {
-        font-size: 47px;
-        font-weight: 900;
-        letter-spacing: -0.03em;
-        color: #3a322c;
-        font-variant-numeric: tabular-nums;
+      .when {
+        font-family: 'Gowun Batang', serif;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #1f3566;
       }
-      .when-place {
-        margin-top: 8px;
-        font-size: 31px;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        color: #756b61;
+      .en {
+        margin-top: 10px;
+        font-family: 'Gowun Batang', serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #c8323c;
       }
     </style>
   </head>
@@ -126,17 +116,12 @@
       <img class="og__poster" src="../public/poster.jpg" alt="" />
 
       <div class="og__info">
-        <span class="bloom bloom--1"></span>
-        <span class="bloom bloom--2"></span>
-
-        <p class="host">포도나무교회 청년부 <b>FRAN's DAY</b></p>
-        <p class="host-sub">프렌즈 데이 · 친구 친척 동료 이웃을 초대하는 날</p>
-        <p class="kicker">2026 청년부 뮤지컬</p>
-        <h1 class="title">청년시선</h1>
+        <p class="host">포도나무교회 성탄 축제</p>
+        <h1 class="title">선물이 되는 공동체</h1>
+        <p class="sub">신앙·문화·교육을 아우르는 공동체의 축제</p>
         <span class="rule"></span>
-
-        <div class="when-line">2026.8.17 MON 7PM</div>
-        <div class="when-place">포도나무교회 본당</div>
+        <div class="when">2026.12.24 THU 5PM</div>
+        <div class="en">Vine Christmas Festival</div>
       </div>
     </div>
   </body>

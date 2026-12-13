@@ -5,8 +5,8 @@ export default function Hero() {
   return (
     <header className="hero">
       <p className="hero__host">
-        {event.host} <b className="hero__host-em">{event.eventName}</b>{' '}
-        <span className="hero__host-ko">{event.eventNameKo}</span>
+        {event.eventName}
+        <span className="hero__host-en">{event.eventNameEn}</span>
       </p>
 
       <Poster />
@@ -25,7 +25,7 @@ export default function Hero() {
           <div className="facts__row">
             <dt className="facts__label">장소</dt>
             <dd className="facts__value">
-              {event.venueName} {event.venueHall}
+              {event.venueName}
               <span className="facts__sub">{event.venueAddress}</span>
             </dd>
           </div>
@@ -39,7 +39,7 @@ export default function Hero() {
             </span>
           </a>
           <a className="hero__link" href="#map">
-            오시는 길
+            오시는 길 · 주차
             <span className="hero__link-arrow" aria-hidden="true">
               ▾
             </span>

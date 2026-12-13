@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { event, naverEmbedUrl, venueCoord } from '../data/event'
+import { event, naverEmbedUrl, parking, venueCoord } from '../data/event'
 import { mapApps, openMap } from '../lib/mapLinks'
 import CopyButton from './CopyButton'
 
@@ -41,10 +41,10 @@ export default function MapSection() {
         map,
         center,
         radius: 32,
-        strokeColor: '#e07b8e',
+        strokeColor: '#c8323c',
         strokeOpacity: 0.9,
         strokeWeight: 2,
-        fillColor: '#e07b8e',
+        fillColor: '#c8323c',
         fillOpacity: 0.14,
       })
 
@@ -52,14 +52,12 @@ export default function MapSection() {
       new naver.maps.Marker({
         position: center,
         map,
-        title: `${event.venueName} ${event.venueHall}`,
+        title: event.venueName,
         zIndex: 100,
         icon: {
           content:
             '<div class="nmap-pin"><span class="nmap-pin__label">' +
             event.venueName +
-            ' ' +
-            event.venueHall +
             '</span><span class="nmap-pin__dot"></span></div>',
           anchor: new naver.maps.Point(65, 66),
         },
@@ -111,10 +109,8 @@ export default function MapSection() {
   return (
     <section className="map" id="map">
       <div className="section-head">
-        <h2 className="section-head__title">오시는 길</h2>
-        <p className="section-head__sub">
-          {event.venueName} {event.venueHall}
-        </p>
+        <h2 className="section-head__title">오시는 길 · 주차</h2>
+        <p className="section-head__sub">{event.venueName}</p>
       </div>
 
       <div className={`map__frame${expanded ? ' map__frame--full' : ''}`}>
@@ -123,7 +119,7 @@ export default function MapSection() {
         ) : (
           // 키 없이 쓰는 네이버 장소 지도 — 상단 헤더/탭은 잘라내고 지도만 보이게 함
           <iframe
-            title="포도나무교회 본당 위치 지도 (네이버지도)"
+            title="포도나무교회 위치 지도 (네이버지도)"
             className="map__canvas map__canvas--naver"
             src={naverEmbedUrl}
             loading="lazy"
@@ -160,6 +156,27 @@ export default function MapSection() {
             {app.label}
           </button>
         ))}
+      </div>
+
+      <div className="parking">
+        <h3 className="parking__title">주차 안내</h3>
+        <p className="parking__sub">{event.parkingSub}</p>
+        <ul className="parking__list">
+          {parking.map((spot) => (
+            <li className="parking__item" key={spot.name}>
+              <span className="parking__mark" aria-hidden="true">
+                P
+              </span>
+              {spot.name}
+            </li>
+          ))}
+        </ul>
+        <p className="parking__warn">
+          <span className="parking__warn-mark" aria-hidden="true">
+            !
+          </span>
+          {event.parkingNotice}
+        </p>
       </div>
     </section>
   )

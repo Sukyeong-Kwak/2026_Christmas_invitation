@@ -1,25 +1,28 @@
-/* 청년시선 · FRAN's DAY — 포스터 톤(크림 아이보리 + 코랄로즈) 모바일 초대장
-   폰트: Pretendard (index.html에서 로딩) */
+/* 포도나무교회 성탄 축제 · Vine Christmas Festival — 포스터 톤 모바일 초대장
+   포스터 색: 수채화 하늘빛 블루 + 눈밭 화이트 + 네이비 제목 + 베리·리본 레드
+   폰트: Pretendard(본문) · Jua(제목) · Gowun Batang(시각) — index.html에서 로딩 */
 
 :root {
-  /* 지면 — 포스터의 크림 톤에 맞춤 */
-  --ivory: #fdf7ef;
+  /* 지면 — 포스터의 눈밭 톤 */
+  --snow: #f4f6fb;
   --card: #ffffff;
+  --sky: #d0daee;
+  --sky-tint: #e8edf8;
   /* 포스터 하단 가장자리 색 (포스터가 지면으로 이어지는 지점) */
-  --poster-edge: #ebd6c3;
-  /* 텍스트 */
-  --ink: #3a322c;
-  --ink-soft: #756b61;
-  --ink-dim: #a6998c;
-  --line: #eee2d4;
-  --rule: rgba(120, 92, 70, 0.17);
-  /* 포스터에서 가져온 파스텔 액센트 */
-  --rose: #ff8a9a;
-  --rose-deep: #a94054;
-  --rose-tint: #fdeef0;
-  --peach-deep: #cf7f62;
-  --cream-tint: #f9ecdd;
-  --grad: linear-gradient(120deg, #ffc39b 0%, #ff8fa0 55%, #e79bc4 100%);
+  --poster-edge: #e6e7f3;
+  /* 텍스트 — 포스터 제목의 네이비 계열 */
+  --navy: #2b4580;
+  --navy-deep: #1f3566;
+  --ink: #26334f;
+  --ink-soft: #55617c;
+  --ink-dim: #737e96;
+  --line: #dde3ef;
+  --rule: rgba(43, 69, 128, 0.16);
+  /* 포스터의 포인트 색 — 겨울 베리 · 선물 리본 · 금빛 상자 */
+  --berry: #c8323c;
+  --berry-deep: #a8262f;
+  --berry-tint: #fbeaeb;
+  --gold: #d9a43a;
   /* 지도 앱 브랜드 */
   --naver: #03c75a;
   --kakao: #fee500;
@@ -27,6 +30,8 @@
 
   --sans: 'Pretendard Variable', 'Pretendard', system-ui,
     'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --display: 'Jua', var(--sans);
+  --serif: 'Gowun Batang', 'Nanum Myeongjo', serif;
 
   font-family: var(--sans);
 }
@@ -47,7 +52,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #efe5d8;
+  background: #dfe6f3;
   -webkit-font-smoothing: antialiased;
   line-height: 1.65;
   letter-spacing: -0.01em;
@@ -67,7 +72,7 @@ body {
   /* 포스터의 원본 너비가 flex 최소 크기로 잡혀 카드가 화면을 넘지 않도록 */
   min-width: 0;
   max-width: 440px;
-  background: var(--ivory);
+  background: var(--snow);
   overflow: hidden;
 }
 
@@ -75,11 +80,19 @@ body {
   .page {
     padding: 40px 16px 60px;
     align-items: flex-start;
-    background: linear-gradient(180deg, #f8f0e5 0%, #efe4d6 100%);
+    /* 하늘빛 배경 위로 흩날리는 눈 */
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 9%, rgba(255, 255, 255, 0.8) 0 3px, transparent 4px),
+      radial-gradient(circle at 70% 46%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px),
+      radial-gradient(circle at 22% 64%, rgba(255, 255, 255, 0.75) 0 3px, transparent 4px),
+      radial-gradient(circle at 90% 78%, rgba(255, 255, 255, 0.8) 0 2px, transparent 3px),
+      linear-gradient(180deg, #c9d5ec 0%, #e3e9f5 55%, #f1f4fa 100%);
+    background-attachment: fixed;
   }
   .card {
     border-radius: 28px;
-    box-shadow: 0 18px 50px rgba(120, 92, 70, 0.16);
+    box-shadow: 0 18px 50px rgba(31, 53, 102, 0.18);
   }
 }
 
@@ -88,34 +101,33 @@ body {
   position: relative;
   overflow: hidden;
   text-align: center;
-  background: var(--ivory);
+  background: var(--snow);
 }
 
-/* 포스터 위 머리글 띠 */
+/* 포스터 위 머리글 띠 — 포스터 맨 위 하늘색에서 이어짐 */
 .hero__host {
   margin: 0;
-  padding: 19px 22px 17px;
-  font-size: 13.5px;
-  font-weight: 800;
+  padding: 18px 22px 14px;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 400;
   letter-spacing: 0.01em;
-  color: var(--ink-soft);
+  color: var(--navy);
   word-break: keep-all;
-  background: linear-gradient(180deg, #fffaf2 0%, #fdf2e5 100%);
+  background: linear-gradient(180deg, #e3e9f6 0%, #d0daee 100%);
 }
 
-.hero__host-em {
-  font-weight: 800;
-  color: var(--rose-deep);
-}
-
-/* 행사 이름 한글 독음 */
-.hero__host-ko {
-  font-size: 12.5px;
+.hero__host-en {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--serif);
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--ink-dim);
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
 }
 
-/* ---------- 공연 포스터 ---------- */
+/* ---------- 포스터 ---------- */
 .poster {
   margin: 0;
   display: block;
@@ -140,7 +152,7 @@ body {
   height: auto;
 }
 
-/* 포스터 아래 가장자리(모서리로 갈수록 어두워짐)를 정보란 색으로 녹임 */
+/* 포스터 아래 가장자리를 정보란 색으로 녹임 */
 .poster__btn::after {
   content: '';
   position: absolute;
@@ -148,24 +160,15 @@ body {
   right: 0;
   bottom: -1px;
   height: 16px;
-  background: linear-gradient(
-    180deg,
-    rgba(235, 214, 195, 0) 0%,
-    var(--poster-edge) 88%
-  );
+  background: linear-gradient(180deg, rgba(230, 231, 243, 0) 0%, var(--poster-edge) 88%);
   pointer-events: none;
 }
 
-/* 포스터 하단 색에서 아이보리로 자연스럽게 이어지는 정보 영역 */
+/* 포스터 하단 색에서 눈밭 화이트로 이어지는 정보 영역 */
 .hero__info {
   padding: 14px 26px 26px;
   text-align: left;
-  background: linear-gradient(
-    180deg,
-    var(--poster-edge) 0%,
-    #f5e5d5 22%,
-    var(--ivory) 62%
-  );
+  background: linear-gradient(180deg, var(--poster-edge) 0%, #eef0f8 30%, var(--snow) 70%);
 }
 
 /* 포스터 밑 작은 안내 (사진 캡션처럼) */
@@ -174,8 +177,7 @@ body {
   text-align: right;
   font-size: 11.5px;
   font-weight: 500;
-  /* 포스터에서 이어지는 밝은 배경 위 — 대비 확보를 위해 어둡게 */
-  color: #6b5f52;
+  color: var(--ink-soft);
 }
 
 /* 일시 · 장소 (초대장 정보란) */
@@ -198,7 +200,7 @@ body {
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--rose-deep);
+  color: var(--berry-deep);
 }
 
 .facts__value {
@@ -207,7 +209,7 @@ body {
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: var(--navy-deep);
   word-break: keep-all;
 }
 
@@ -234,29 +236,29 @@ body {
   justify-content: center;
   gap: 6px;
   padding: 14px 6px;
-  border: 1px solid rgba(169, 64, 84, 0.28);
+  border: 1px solid rgba(43, 69, 128, 0.24);
   border-radius: 14px;
   background: var(--card);
-  box-shadow: 0 2px 6px rgba(120, 92, 70, 0.09);
+  box-shadow: 0 2px 6px rgba(31, 53, 102, 0.08);
   text-align: center;
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--rose-deep);
+  color: var(--navy);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .hero__link-arrow {
   font-size: 12px;
   line-height: 1;
-  opacity: 0.75;
+  color: var(--berry);
 }
 
 .hero__link:active {
   transform: translateY(1px);
-  background: var(--rose-tint);
-  box-shadow: 0 1px 3px rgba(120, 92, 70, 0.12);
+  background: var(--sky-tint);
+  box-shadow: 0 1px 3px rgba(31, 53, 102, 0.12);
 }
 
 /* ---------- 포스터 크게 보기 ---------- */
@@ -268,7 +270,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(42, 33, 27, 0.93);
+  background: rgba(22, 34, 64, 0.93);
   cursor: zoom-out;
   animation: lightbox-in 0.18s ease-out;
 }
@@ -312,93 +314,79 @@ body {
   }
 }
 
-/* ---------- Details (인사말) ---------- */
+/* ---------- Details (주제 · 인사말) ---------- */
 .details {
   padding: 24px 22px 0;
 }
 
-/* 행사 이름 풀이 카드 (F·R·A·N) */
-.fran {
-  margin: 0 0 14px;
-  padding: 22px 20px 20px;
+.theme {
+  position: relative;
+  margin: 0;
+  padding: 30px 22px 26px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: var(--card);
-}
-
-.fran__name {
-  margin: 0 0 16px;
   text-align: center;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  color: var(--rose-deep);
+  background: linear-gradient(180deg, var(--sky-tint) 0%, var(--card) 46%);
 }
 
-.fran__name-ko {
-  margin-left: 7px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink-dim);
-}
-
-.fran__list {
-  list-style: none;
+.theme__kicker {
   margin: 0;
-  padding: 0;
-}
-
-.fran__item {
-  display: grid;
-  grid-template-columns: 26px 1fr auto;
-  align-items: baseline;
-  gap: 0 10px;
-  padding: 9px 2px;
-}
-
-.fran__item + .fran__item {
-  border-top: 1px solid var(--line);
-}
-
-.fran__letter {
-  font-size: 17px;
-  font-weight: 900;
-  line-height: 1.2;
-  color: var(--rose);
-}
-
-.fran__en {
-  font-size: 13.5px;
+  font-family: var(--serif);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--ink);
+  letter-spacing: 0.14em;
+  color: var(--berry-deep);
 }
 
-.fran__ko {
-  font-size: 13px;
+.theme__title {
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.theme__sub {
+  margin: 8px 0 0;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-soft);
-}
-
-.fran__note {
-  margin: 16px 0 0;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--ink-soft);
   word-break: keep-all;
 }
 
-.details__intro {
+/* 리본처럼 가운데 매듭이 있는 짧은 구분선 */
+.theme__rule {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 20px auto;
+  border-radius: 999px;
+  background: var(--berry);
+}
+
+.theme__rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 3px var(--card);
+}
+
+.theme__greeting {
   margin: 0;
-  padding: 24px 22px;
-  border-radius: 20px;
-  text-align: center;
   font-size: 14.6px;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--ink-soft);
   word-break: keep-all;
-  background: #f7efe4;
 }
 
 /* ---------- Section head ---------- */
@@ -407,23 +395,23 @@ body {
   margin: 44px 0 20px;
 }
 
-/* 제목 위 짧은 선 */
+/* 제목 위 작은 눈송이 */
 .section-head::before {
-  content: '';
+  content: '✻';
   display: block;
-  width: 24px;
-  height: 2px;
-  margin: 0 auto 14px;
-  border-radius: 999px;
-  background: var(--rose);
+  margin: 0 auto 6px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--berry);
 }
 
 .section-head__title {
   margin: 0;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+  font-family: var(--display);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--navy);
 }
 
 .section-head__sub {
@@ -452,45 +440,51 @@ body {
 }
 
 .sch__time {
-  padding-top: 2px;
+  padding-top: 1px;
   text-align: right;
-  font-size: 13.5px;
+  font-family: var(--serif);
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
+  color: var(--navy);
   white-space: nowrap;
+}
+
+.sch__until {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ink-dim);
 }
 
 .sch__line {
   position: relative;
   justify-self: center;
   width: 1.5px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 165, 133, 0.55),
-    rgba(255, 143, 160, 0.45)
-  );
+  background: rgba(43, 69, 128, 0.22);
 }
 
 .sch:last-child .sch__line {
-  background: linear-gradient(180deg, rgba(255, 143, 160, 0.45), transparent);
+  background: linear-gradient(180deg, rgba(43, 69, 128, 0.22), transparent);
 }
 
+/* 겨울 베리 같은 빨간 점 */
 .sch__line::before {
   content: '';
   position: absolute;
-  top: 5px;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--grad);
-  box-shadow: 0 0 0 4px rgba(255, 143, 160, 0.16);
+  background: var(--berry);
+  box-shadow: 0 0 0 4px rgba(200, 50, 60, 0.14);
 }
 
 .sch__body {
-  padding: 0 0 24px 6px;
+  padding: 0 0 26px 6px;
 }
 
 .sch__title {
@@ -511,14 +505,19 @@ body {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  color: var(--rose-deep);
-  background: var(--rose-tint);
+  color: var(--berry-deep);
+  background: var(--berry-tint);
 }
 
-.sch__dur {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-dim);
+.sch__place {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--sky-tint);
 }
 
 .sch__desc {
@@ -529,67 +528,14 @@ body {
   word-break: keep-all;
 }
 
-/* 마침 시각 — 순서가 아니라 끝나는 시점이라 옅게 표시 */
-.sch--end .sch__line {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 143, 160, 0.45) 0 9px,
-    transparent 9px
-  );
-}
-
-.sch--end .sch__line::before {
-  background: var(--ivory);
-  border: 2px solid rgba(255, 143, 160, 0.75);
-  box-shadow: none;
-}
-
-.sch--end .sch__time,
-.sch--end .sch__title {
-  color: var(--ink-soft);
-}
-
-.sch--end .sch__title {
-  font-size: 14.5px;
-  font-weight: 700;
-}
-
-.sch--end .sch__body {
-  padding-bottom: 6px;
-}
-
 /* 타임테이블 아래 작은 안내 */
 .schedule__caption {
-  margin: 2px 0 16px;
+  margin: 0;
   padding-left: 92px;
   font-size: 12.2px;
   line-height: 1.6;
   color: var(--ink-dim);
   word-break: keep-all;
-}
-
-.schedule__note {
-  margin: 0 0 8px;
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: var(--cream-tint);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-  word-break: keep-all;
-}
-
-.schedule__note--meal {
-  margin-bottom: 0;
-  background: var(--rose-tint);
-}
-
-.schedule__note-line {
-  margin: 0;
-}
-
-.schedule__note-line + .schedule__note-line {
-  margin-top: 7px;
 }
 
 /* ---------- Map ---------- */
@@ -603,7 +549,7 @@ body {
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #f2ede6;
+  background: var(--sky-tint);
 }
 
 .map__canvas {
@@ -643,7 +589,7 @@ body {
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(90, 78, 66, 0.18);
+  box-shadow: 0 2px 8px rgba(31, 53, 102, 0.18);
 }
 
 .map__expand:active {
@@ -741,35 +687,138 @@ body {
   background: var(--tmap);
 }
 
+/* ---------- 주차 안내 ---------- */
+.parking {
+  margin-top: 22px;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.parking__title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--navy);
+}
+
+.parking__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.parking__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--sky-tint);
+}
+
+.parking__mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  background: var(--navy);
+}
+
+.parking__sub {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+
+.parking__warn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--berry-deep);
+  background: var(--berry-tint);
+  word-break: keep-all;
+}
+
+.parking__warn-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  background: var(--berry);
+}
+
 /* ---------- Footer ---------- */
 .footer {
   margin-top: 46px;
-  padding: 34px 22px 48px;
+  padding: 36px 22px 48px;
   text-align: center;
-  background: linear-gradient(180deg, var(--ivory) 0%, #fbeee6 100%);
+  background: linear-gradient(180deg, var(--snow) 0%, #dfe7f5 100%);
 }
 
 .footer__rule {
   display: block;
-  width: 44px;
-  height: 3px;
-  margin: 0 auto 26px;
-  border-radius: 999px;
-  background: var(--grad);
+  margin: 0 auto 22px;
+  font-size: 0;
+}
+
+.footer__rule::before {
+  content: '✻  ✻  ✻';
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--berry);
 }
 
 .footer__msg {
-  margin: 0 0 16px;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.75;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--navy);
   word-break: keep-all;
 }
 
 .footer__sign {
   margin: 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+}
+
+.footer__host {
+  margin: 4px 0 0;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -790,7 +839,7 @@ body {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  background: #e07b8e;
+  background: var(--berry);
   color: #fff;
   font-weight: 700;
   font-size: 12px;
@@ -798,7 +847,7 @@ body {
   padding: 6px 12px;
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow: 0 3px 8px rgba(90, 78, 66, 0.25);
+  box-shadow: 0 3px 8px rgba(31, 53, 102, 0.25);
 }
 
 .nmap-pin__dot {
@@ -808,17 +857,17 @@ body {
   transform: translateX(-50%);
   width: 14px;
   height: 14px;
-  background: #e07b8e;
+  background: var(--berry);
   border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 2px 5px rgba(90, 78, 66, 0.25);
+  box-shadow: 0 2px 5px rgba(31, 53, 102, 0.25);
 }
 
 .nmap-pin__dot::after {
   content: '';
   position: absolute;
   inset: -6px;
-  border: 2px solid #e07b8e;
+  border: 2px solid var(--berry);
   border-radius: 50%;
   opacity: 0.5;
   animation: nmap-pulse 1.8s ease-out infinite;
@@ -857,8 +906,8 @@ body {
 }
 
 .copybtn:hover {
-  color: var(--rose-deep);
-  background: var(--rose-tint);
+  color: var(--navy);
+  background: var(--sky-tint);
 }
 
 .copybtn svg {
@@ -869,21 +918,7 @@ body {
 .copybtn__toast {
   font-size: 12px;
   font-weight: 700;
-  color: var(--rose-deep);
-}
-
-/* ---------- D-day ---------- */
-.dday {
-  margin-left: 7px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--peach-deep);
-}
-
-.dday::before {
-  content: '· ';
-  color: var(--ink-dim);
-  font-weight: 500;
+  color: var(--navy);
 }
 
 /* ---------- Narrow phones ---------- */
@@ -898,6 +933,9 @@ body {
   .footer {
     padding-left: 16px;
     padding-right: 16px;
+  }
+  .theme__title {
+    font-size: 28px;
   }
   .appbtn {
     font-size: 13px;

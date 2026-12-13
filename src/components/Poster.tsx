@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { event } from '../data/event'
 
-// 공연 포스터 (webp 우선 · jpg 폴백)
+// 성탄 축제 포스터 (webp 우선 · jpg 폴백)
 const POSTER_WEBP = '/poster.webp'
 const POSTER_JPG = '/poster.jpg'
 
@@ -34,8 +34,8 @@ export default function Poster() {
             className="poster__img"
             src={POSTER_JPG}
             alt={event.posterAlt}
-            width={1037}
-            height={1469}
+            width={1100}
+            height={1556}
             decoding="async"
           />
         </picture>
