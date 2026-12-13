@@ -1,17 +1,26 @@
 // 포도나무교회 성탄 축제 · Vine Christmas Festival 초대장
 // 행사 정보는 이 파일만 수정하면 전체 페이지에 반영됩니다.
 
-export interface ScheduleItem {
-  id: string
-  // 시작 시각 (또는 '식사 후' 같은 짧은 표현)
+// 당일 순서 — 포스터처럼 큰 블록(야외축제 / 실내공연) 단위로 묶습니다.
+export interface ScheduleStep {
+  // 시각 (또는 '식사 후' 같은 짧은 표현)
   time: string
-  // 끝나는 시각 — 시각 아래 작게 표시
-  until?: string
   title: string
-  // 진행 장소
   place: string
+}
+
+export interface ScheduleBlock {
+  id: string
+  // 시작 시각 — 타임라인 왼쪽에 가장 크게 표시
+  start: string
+  // 끝나는 시각 — 시작 시각 아래 작게 표시
+  end?: string
+  title: string
+  // 블록 전체가 한 장소일 때
+  place?: string
+  // 블록 안의 세부 순서
+  steps?: ScheduleStep[]
   desc?: string
-  badge?: string
 }
 
 export interface ParkingSpot {
@@ -72,27 +81,22 @@ export const naverEmbedUrl = `https://m.place.naver.com/place/${naverPlaceId}/lo
 export const venueCoord = { lat: 37.2825666, lng: 127.1009749 }
 
 // 당일 순서
-export const schedule: ScheduleItem[] = [
-  {
-    id: 'meal',
-    time: '17:00',
-    title: '저녁 식사',
-    place: '식당',
-    desc: '따뜻한 저녁 식사로 축제를 시작합니다.',
-  },
+export const schedule: ScheduleBlock[] = [
   {
     id: 'outdoor',
-    time: '식사 후',
-    until: '~ 18:30',
+    start: '17:00',
+    end: '~ 18:30',
     title: '야외축제 · 체험존',
-    place: '야외 부스',
-    desc: '식사를 마치면 야외에서 여러 체험 부스를 운영합니다.',
-    badge: '온 가족',
+    steps: [
+      { time: '17:00', title: '저녁 식사', place: '식당' },
+      { time: '식사 후', title: '체험 부스', place: '야외' },
+    ],
+    desc: '따뜻한 저녁 식사 후, 야외에서 여러 체험 부스를 운영합니다.',
   },
   {
     id: 'concert',
-    time: '19:00',
-    until: '~ 21:00',
+    start: '19:00',
+    end: '~ 21:00',
     title: '실내공연',
     place: '본당',
     desc: '성탄의 기쁨을 함께 나누는 공연이 이어집니다.',

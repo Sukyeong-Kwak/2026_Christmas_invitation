@@ -33,7 +33,7 @@ npm run preview  # 빌드 결과 미리보기
 | 히어로 | `src/components/Hero.tsx` | 행사 머리글 · 포스터 · 일시/장소 정보란 · 섹션 바로가기 |
 | 포스터 | `src/components/Poster.tsx` | 포스터 이미지 + 눌러서 크게 보기(전체화면) |
 | 주제 · 인사말 | `src/components/EventDetails.tsx` | 주제(`title`, `subtitle`) + 초대 인사말(`greeting`) |
-| 당일 순서 | `src/components/Schedule.tsx` | 저녁 식사 / 야외축제·체험존 / 본당 실내공연 (시각·장소) |
+| 당일 순서 | `src/components/Schedule.tsx` | 타임라인 — 야외축제·체험존(저녁 식사 → 체험 부스) / 본당 실내공연 |
 | 오시는 길 · 주차 | `src/components/MapSection.tsx` | 지도 · 주소 복사 · 지도 앱 연결 · 주차 안내 |
 | 푸터 | `src/components/Footer.tsx` | 마무리 문구(컴포넌트에 직접 작성) |
 
@@ -84,7 +84,7 @@ src/data/event.ts
   - 인사말: `greeting`
   - 장소: `venueName`, `venueAddress`, `venueNote` (히어로·오시는 길에서 함께 사용)
   - 안내 문구: `scheduleNote`, `parkingNotice`(주차 불가 구역), `parkingSub`
-- `schedule` : 당일 순서 배열 (`time` / `until` / `title` / `place` / `desc` / `badge`)
+- `schedule` : 당일 순서 블록 배열 (`start` / `end` / `title` / `place` / `steps`(세부 순서: `time`·`title`·`place`) / `desc`)
 - `parking` : 주차 가능 장소 배열 (`name` / `note` — 이름 아래 작게 표시되는 위치 설명)
 - 지도 관련 값: `naverPlaceUrl`, `kakaoPlaceUrl`, `naverPlaceId`, `venueCoord`
 

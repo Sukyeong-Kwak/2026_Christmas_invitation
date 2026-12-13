@@ -160,6 +160,12 @@ export default function MapSection() {
 
       <div className="parking">
         <h3 className="parking__title">주차 안내</h3>
+        <p className="parking__warn">
+          <span className="parking__warn-mark" aria-hidden="true">
+            !
+          </span>
+          {event.parkingNotice}
+        </p>
         <p className="parking__sub">{event.parkingSub}</p>
         <ul className="parking__list">
           {parking.map((spot) => (
@@ -174,12 +180,6 @@ export default function MapSection() {
             </li>
           ))}
         </ul>
-        <p className="parking__warn">
-          <span className="parking__warn-mark" aria-hidden="true">
-            !
-          </span>
-          {event.parkingNotice}
-        </p>
       </div>
     </section>
   )
