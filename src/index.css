@@ -74,6 +74,67 @@ body {
   max-width: 440px;
   background: var(--snow);
   overflow: hidden;
+  /* 눈(.snow, z-index:-1)이 카드 배경 위·내용 아래에 깔리도록 */
+  isolation: isolate;
+}
+
+/* ---------- 내리는 눈 ---------- */
+.snow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: min(100%, 440px);
+  height: 100vh;
+  height: 100dvh;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow__item {
+  position: absolute;
+  top: -16px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: var(--o);
+  color: #a3b5da;
+  animation: snow-fall var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.snow__sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #b2c2e2;
+  animation: snow-sway calc(var(--d) / 3) ease-in-out var(--delay) infinite alternate;
+}
+
+.snow__item--flake .snow__sway {
+  border-radius: 0;
+  background: none;
+}
+
+.snow__sway svg {
+  display: block;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(calc(100vh + 32px));
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(-10px) rotate(-20deg);
+  }
+  to {
+    transform: translateX(10px) rotate(20deg);
+  }
 }
 
 @media (min-width: 600px) {
@@ -101,7 +162,8 @@ body {
   position: relative;
   overflow: hidden;
   text-align: center;
-  background: var(--snow);
+  /* 카드 배경(snow)이 비치도록 투명 — 뒤로 눈이 보임 */
+  background: transparent;
 }
 
 /* 포스터 위 머리글 띠 — 포스터 맨 위 하늘색에서 이어짐 */
@@ -412,6 +474,23 @@ body {
   font-size: 15px;
   line-height: 1;
   color: var(--berry);
+}
+
+/* 섹션마다 다른 작은 장식: 별 / 오너먼트 */
+.section-head--star::before,
+.section-head--ornament::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat;
+}
+
+.section-head--star::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.5l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z' fill='%23d9a43a' stroke='%23d9a43a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.section-head--ornament::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5v3' stroke='%23d9a43a' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='9.2' y='4.2' width='5.6' height='3.4' rx='1' fill='%23d9a43a'/%3E%3Ccircle cx='12' cy='14.6' r='7.6' fill='%23c8323c'/%3E%3Cpath d='M5.6 13.2c2.1 1.5 10.7 1.5 12.8 0' stroke='%23f4f6fb' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='9.3' cy='11.4' r='1.4' fill='%23ffffff' fill-opacity='.55'/%3E%3C/svg%3E");
 }
 
 .section-head__title {
@@ -847,10 +926,20 @@ body {
 
 /* ---------- Footer ---------- */
 .footer {
+  --footer-pad: 22px;
   margin-top: 46px;
-  padding: 36px 22px 48px;
+  padding: 36px var(--footer-pad) 0;
   text-align: center;
-  background: linear-gradient(180deg, var(--snow) 0%, #dfe7f5 100%);
+  /* 위쪽은 투명하게 시작해 뒤로 내리는 눈이 비침 */
+  background: linear-gradient(180deg, rgba(223, 231, 245, 0) 0%, #dfe7f5 100%);
+}
+
+/* 맨 아래 눈 덮인 언덕 — 좌우 끝까지 */
+.footer__village {
+  display: block;
+  width: calc(100% + var(--footer-pad) * 2);
+  height: auto;
+  margin: 26px calc(var(--footer-pad) * -1) 0;
 }
 
 .footer__rule {
@@ -1000,8 +1089,7 @@ body {
   .schedule,
   .map,
   .footer {
-    padding-left: 16px;
-    padding-right: 16px;
+    --footer-pad: 16px;
   }
   .theme__title {
     font-size: 28px;
@@ -1029,6 +1117,14 @@ body {
     animation: none;
   }
   .lightbox {
+    animation: none;
+  }
+  /* 눈은 움직이지 않고 흩뿌려진 채로 */
+  .snow__item {
+    top: var(--y);
+    animation: none;
+  }
+  .snow__sway {
     animation: none;
   }
 }

@@ -108,7 +108,7 @@ export default function MapSection() {
 
   return (
     <section className="map" id="map">
-      <div className="section-head">
+      <div className="section-head section-head--ornament">
         <h2 className="section-head__title">오시는 길 · 주차</h2>
         <p className="section-head__sub">{event.venueName}</p>
       </div>

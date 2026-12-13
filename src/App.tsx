@@ -4,6 +4,7 @@ import EventDetails from './components/EventDetails'
 import Schedule from './components/Schedule'
 import MapSection from './components/MapSection'
 import Footer from './components/Footer'
+import Snow from './components/Snow'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Schedule />
           <MapSection />
           <Footer />
+          <Snow />
         </main>
       </div>
       <Analytics />
