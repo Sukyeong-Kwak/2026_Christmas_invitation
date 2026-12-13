@@ -38,7 +38,7 @@ export const event = {
   // 장소
   venueName: '포도나무교회',
   venueAddress: '경기 용인시 기흥구 신정로 123-1',
-  venueNote: '식사는 C동 식당, 공연은 본당에서 진행됩니다.',
+  venueNote: '식사는 식당, 공연은 본당에서 진행됩니다.',
   // 타임테이블 아래 작은 안내
   scheduleNote: '순서별 시간은 조금 달라질 수 있습니다.',
   // 주차 안내
@@ -75,7 +75,7 @@ export const schedule: ScheduleItem[] = [
     id: 'meal',
     time: '17:00',
     title: '저녁 식사',
-    place: 'C동 식당',
+    place: '식당',
     desc: '따뜻한 저녁 식사로 축제를 시작합니다.',
   },
   {
