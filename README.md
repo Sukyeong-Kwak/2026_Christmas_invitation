@@ -9,7 +9,7 @@
   - 식사 후 ~ 18:30 야외축제 · 체험존 (야외 부스)
   - 19:00 ~ 21:00 본당 실내공연
 - **장소**: 포도나무교회 (경기 용인시 기흥구 신정로 123-1)
-- **주차**: D동 · 운동장 · 교육관 · 기도원 (C동 식당 주변은 주차 불가)
+- **주차**: C동 앞 운동장 / D동(새물결 초등학교) 앞 / 교육관 / 기도원 (식당 주변만 주차 불가)
 - **스택**: Vite + React + TypeScript
 - **배포**: Vercel (Vercel Analytics 적용)
 
@@ -85,7 +85,7 @@ src/data/event.ts
   - 장소: `venueName`, `venueAddress`, `venueNote` (히어로·오시는 길에서 함께 사용)
   - 안내 문구: `scheduleNote`, `parkingNotice`(주차 불가 구역), `parkingSub`
 - `schedule` : 당일 순서 배열 (`time` / `until` / `title` / `place` / `desc` / `badge`)
-- `parking` : 주차 가능 장소 배열
+- `parking` : 주차 가능 장소 배열 (`name` / `note` — 이름 아래 작게 표시되는 위치 설명)
 - 지도 관련 값: `naverPlaceUrl`, `kakaoPlaceUrl`, `naverPlaceId`, `venueCoord`
 
 푸터 마무리 문구만 `src/components/Footer.tsx` 안에 직접 들어 있습니다.

@@ -167,7 +167,10 @@ export default function MapSection() {
               <span className="parking__mark" aria-hidden="true">
                 P
               </span>
-              {spot.name}
+              <span className="parking__text">
+                {spot.name}
+                {spot.note && <span className="parking__note">{spot.note}</span>}
+              </span>
             </li>
           ))}
         </ul>

@@ -16,6 +16,8 @@ export interface ScheduleItem {
 
 export interface ParkingSpot {
   name: string
+  // 위치 설명 — 이름 아래 작게 표시
+  note?: string
 }
 
 export const event = {
@@ -42,14 +44,14 @@ export const event = {
   // 타임테이블 아래 작은 안내
   scheduleNote: '순서별 시간은 조금 달라질 수 있습니다.',
   // 주차 안내
-  parkingNotice: 'C동 식당 주변은 주차할 수 없습니다.',
+  parkingNotice: '식당 주변은 주차할 수 없습니다.',
   parkingSub: '아래 장소에 주차해 주세요.',
 } as const
 
 // 주차 가능 장소
 export const parking: ParkingSpot[] = [
-  { name: 'D동' },
-  { name: '운동장' },
+  { name: 'C동 앞', note: '운동장' },
+  { name: 'D동 앞', note: '새물결 초등학교' },
   { name: '교육관' },
   { name: '기도원' },
 ]
